@@ -84,13 +84,13 @@ export function EntrySheet({ entry, defaultType = 'out', monthName, onClose, onS
   );
 }
 
-// Add a month (starts empty) or rename/delete one
+// Add a month (starts with your usual items at ₹0) or rename/delete one
 export function MonthSheet({ month, defaultName, canDelete, onClose, onSave, onDelete }) {
   const [name, setName] = useState(month?.name ?? defaultName ?? '');
   const [armed, setArmed] = useState(false);
   return (
     <Backdrop onClose={onClose} onEnter={() => name.trim() && onSave(name.trim())}>
-      <b style={{ fontSize: 18 }}>{month ? 'Edit month' : 'Add month (starts empty)'}</b>
+      <b style={{ fontSize: 18 }}>{month ? 'Edit month' : 'Add month (usual items start at ₹0)'}</b>
       <label htmlFor="mName">Month name</label>
       <input id="mName" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. December 2026" />
       <button type="button" className="save" onClick={() => name.trim() && onSave(name.trim())}>Save month</button>
